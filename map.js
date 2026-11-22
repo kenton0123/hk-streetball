@@ -62,7 +62,6 @@ async function boot() {
   renderWhere();
   focusFromUrl();
   openCourtFromUrl();
-  askLocation();
 }
 
 function setStatus(msg) {
@@ -637,6 +636,7 @@ function startLanding() {
   if (view || qs.get("game") || qs.get("court")) {
     land.remove();
     setView(view === "courts" ? "courts" : "games");
+    if (view === "courts") askLocation();   // 得用戶揀咗「街場地圖」先自動問
     return;
   }
   setView("courts");                       // 第一幕嘅背景就係街場地圖
