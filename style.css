@@ -340,6 +340,8 @@ body[data-tab="know"] #courtPanel { display: none; }
 }
 .landing[hidden] { display: none; }   /* display:grid 會蓋過 [hidden]，要自己補返 */
 .landCard { width: min(700px, 100%); text-align: center; }
+.landHead { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.landLogo { width: 64px; height: 64px; border-radius: 14px; }
 .landTitle { margin: 0 0 4px; font-size: 32px; line-height: 1.25; }
 .landTitle span { display: block; font-size: 16px; font-weight: 400; color: var(--mut); }
 .landSub { margin: 0 0 18px; font-size: 14px; color: var(--mut); }
@@ -365,6 +367,7 @@ body[data-tab="know"] #courtPanel { display: none; }
 
 @media (max-width: 560px) {
   .landTitle { font-size: 25px; }
+  .landLogo { width: 48px; height: 48px; border-radius: 11px; }
   .landGrid { gap: 10px; }
   .landBtn { padding: 16px 6px 14px; font-size: 15px; border-radius: 14px; }
   .landBtn svg { width: 42px; height: 42px; }
