@@ -380,8 +380,7 @@ body[data-tab="know"] #courtPanel { display: none; }
 .wtitle:focus-visible { outline: 2px solid var(--org); outline-offset: 3px; }
 .wsub { margin: 18px 0 4px; font-size: 14px; }
 .wfoot { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; }
-.wfoot #btnPrev { margin-right: auto; }   /* B.1：上一步固定喺左下角 */
-.wstep { color: var(--mut); font-size: 12.5px; }
+.wstep { margin-left: auto; color: var(--mut); font-size: 12.5px; }   /* 步驟＋下一步/送出永遠靠右；上一步靠左 */
 
 /* B.Page 2：兩張大卡（NOW 籃球／秒表） */
 .whenGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 14px; }
