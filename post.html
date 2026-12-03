@@ -21,7 +21,7 @@
   </header>
 
   <main>
-    <!-- B：四頁向導。一頁一步，揀完自動去下一頁（冇「下一步」按钮），第 2–4 頁左下角有「上一步」 -->
+    <!-- B：四頁向導。一頁一步，撳「下一步」先翻頁；第 2–4 頁左下角有「上一步」 -->
     <form id="form" class="card form wizard" novalidate>
 
       <section class="wpage" id="p1" data-page="1">
@@ -62,7 +62,7 @@
             <label>開始 <span lang="en">Start</span><input type="time" id="fStart" value="19:30"></label>
             <label>結束 <span lang="en">End</span><input type="time" id="fEnd" value="21:30"></label>
           </div>
-          <p class="fine">填齊日期同時間就會自動去下一頁。本版唔支援跨午夜活動；時間以香港時間（Asia/Hong_Kong）計算。</p>
+          <p class="fine">填齊日期同時間後撳「下一步」。本版唔支援跨午夜活動；時間以香港時間（Asia/Hong_Kong）計算。</p>
         </div>
         <p class="fine" id="nowNote" hidden>即刻開波嘅開始時間由伺服器喺你「送出」嗰一刻決定，唔使自己填。</p>
       </section>
@@ -87,7 +87,7 @@
           <input type="number" id="fGroup" min="1" max="7" step="1" value="2" required>
         </label>
         <p class="count">目標 <b id="pvTarget">6</b> 人｜你哋有 <b id="pvGroup">2</b> 人｜發布時尚缺 <b id="pvNeed">4</b> 人</p>
-        <p class="fine">「未知」同「0 人到」係兩回事：留空就係未知，介面唔會當 0（J03、V04）。揀完會自動去下一頁；想填埋人數就即刻填，或者撳「上一步」返嚟。</p>
+        <p class="fine">「未知」同「0 人到」係兩回事：留空就係未知，介面唔會當 0（J03、V04）。填好之後撳「下一步」；想改返上一頁就撳「上一步」。</p>
       </section>
 
       <section class="wpage" id="p4" data-page="4" hidden>
@@ -116,6 +116,7 @@
       <p class="wfoot">
         <button type="button" id="btnPrev" hidden>← 上一步 <span lang="en">Previous</span></button>
         <span class="wstep" id="wStep" aria-live="polite">1 / 4</span>
+        <button type="button" id="btnNext" hidden>下一步 <span lang="en">Next</span> →</button>
         <button type="submit" class="primary" id="btnSubmit" hidden>送出活動 <span lang="en">Post</span></button>
       </p>
       <p id="msg" class="meta" role="status" aria-live="polite"></p>

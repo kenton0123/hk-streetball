@@ -20,14 +20,14 @@ const presence = () => {
   return r ? r.value : null;
 };
 
-// ---- 向導：一頁一步，揀完自動去下一頁（B.1）----
-let page = 1, advT = null;
+// ---- 向導：一頁一步，撳「下一步」先翻頁 ----
+let page = 1;
 
 function goto(n) {
-  clearTimeout(advT);
   page = Math.max(1, Math.min(4, n));
   for (let i = 1; i <= 4; i++) $("p" + i).hidden = i !== page;
   $("btnPrev").hidden = page === 1;                 // B.1：上一步只喺第 2–4 頁
+  $("btnNext").hidden = page === 4;                 // 第 4 頁用「送出」，唔再要「下一步」
   $("btnSubmit").hidden = page !== 4;
   $("wStep").textContent = `${page} / 4`;
   if (page === 3) applyIntent();
@@ -36,12 +36,6 @@ function goto(n) {
   head.setAttribute("tabindex", "-1");
   head.focus();                                      // U02：轉頁要將焦點帶去新頁，鍵盤用戶先唔會迷路
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// 自動翻頁：每次改動都重新計時，俾用戶繼續填埋呢頁其他欄位（第 3 頁留空＝未知，唔可以逼填）
-function armAdvance(ms) {
-  clearTimeout(advT);
-  advT = setTimeout(() => { if (page < 4 && pageValid(page)) goto(page + 1); }, ms);
 }
 
 function plannedValid() {
@@ -191,19 +185,30 @@ async function boot() {
 
 // ---- 事件 ----
 $("btnPrev").addEventListener("click", () => goto(page - 1));
-$("fCourt").addEventListener("change", () => { markDirty(); showVenue(); preview(); armAdvance(450); });
+$("btnNext").addEventListener("click", () => {
+  if (pageValid(page)) { goto(page + 1); return; }
+  let hint;
+  if (page === 1) hint = "請先揀場地。";
+  else if (page === 2) hint = currentIntent() === "planned"
+    ? "約波要填齊日期同時間（結束要晚過開始）。"
+    : "請先揀「即刻開波」或「預先約波」。";
+  else hint = currentIntent() === "planned"
+    ? `有幾多人會黎要係 1 至 ${TARGET[$("fFormat").value] - 1}。`
+    : "請揀到場狀態。";
+  $("msg").textContent = hint;
+});
+$("fCourt").addEventListener("change", () => { markDirty(); showVenue(); preview(); });
 document.querySelectorAll('input[name=intent]').forEach((r) => r.addEventListener("change", () => {
   markDirty(); applyIntent();
-  armAdvance(r.value === "now" ? 400 : 700);   // 即刻開波冇嘢再填；約波要等日期時間填齊
 }));
 ["fDate", "fStart", "fEnd"].forEach((id) => $(id).addEventListener("input", () => {
-  markDirty(); applyIntent(); armAdvance(700);
+  markDirty(); applyIntent();
 }));
 document.querySelectorAll('input[name=presence]').forEach((r) => r.addEventListener("change", () => {
-  markDirty(); applyIntent(); armAdvance(1200);
+  markDirty(); applyIntent();
 }));
 ["fFormat", "fGroup", "fArrived"].forEach((id) => $(id).addEventListener("input", () => {
-  markDirty(); preview(); armAdvance(id === "fFormat" ? 1200 : 900);
+  markDirty(); preview();
 }));
 ["fNick", "fSkill", "fNotes", "fBeginner"].forEach((id) => $(id).addEventListener("input", () => { markDirty(); }));
 
