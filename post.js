@@ -157,7 +157,7 @@ function districtZhFromCoords(lon, lat) {
     const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
     for (const poly of polys) {
       if (pointInRing(lon, lat, poly[0]) && !poly.slice(1).some((hole) => pointInRing(lon, lat, hole))) {
-        return f.properties["地區"];
+        return f.properties.zh;
       }
     }
   }
@@ -168,7 +168,7 @@ function geoPrefill() {
   sessionStorage.setItem("hkPostGeoAsked", "1");
   navigator.geolocation.getCurrentPosition(async (pos) => {
     try {
-      if (!GEO_BOUNDS) GEO_BOUNDS = await (await fetch("/hksar_18_district_boundary.json")).json();
+      if (!GEO_BOUNDS) GEO_BOUNDS = await (await fetch("/district-shapes.json")).json();
       const zh = districtZhFromCoords(pos.coords.longitude, pos.coords.latitude);
       const hit = zh && DISTRICTS.find((x) => x.zh === zh);
       if (hit && !dirty) { $("fCode").value = hit.code; fillCourts(); }
