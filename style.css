@@ -20,6 +20,8 @@ header {
   margin: 0 auto;
 }
 header h1 { margin: 0 0 4px; font-size: 26px; }
+.hHead { display: flex; align-items: center; gap: 12px; }
+.hIcon { width: 44px; height: 44px; border-radius: 10px; }
 header p { margin: 0; color: var(--mut); font-size: 14px; }
 nav a { color: var(--org); text-decoration: none; margin-right: 14px; font-size: 14px; }
 nav a[aria-current] { font-weight: 700; text-decoration: underline; }
@@ -304,6 +306,7 @@ footer a { color: #7fc6e8; }
 
 @media (max-width: 640px) {
   header h1 { font-size: 21px; }
+  .hIcon { width: 34px; height: 34px; border-radius: 8px; }
   #where { margin-left: 0; width: 100%; }
   /* V03：手機可折疊；條行改兩行式，數值仍然用文字顯示（唔靠長度） */
   .chartRow { grid-template-columns: 1fr auto; row-gap: 2px; }

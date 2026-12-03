@@ -141,6 +141,41 @@ function preview() {
     : "預覽：先揀場地";
 }
 
+// ---- 定位預填：自動問一次（每 tab 一次），失敗就靜靜，唔阻填表 ----
+let GEO_BOUNDS = null;
+function pointInRing(lon, lat, ring) {   // 射線法：呢點落咗喺多邊形邊界內嗎
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function districtZhFromCoords(lon, lat) {
+  for (const f of (GEO_BOUNDS && GEO_BOUNDS.features) || []) {
+    const g = f.geometry;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    for (const poly of polys) {
+      if (pointInRing(lon, lat, poly[0]) && !poly.slice(1).some((hole) => pointInRing(lon, lat, hole))) {
+        return f.properties["地區"];
+      }
+    }
+  }
+  return null;
+}
+function geoPrefill() {
+  if (!navigator.geolocation || sessionStorage.getItem("hkPostGeoAsked")) return;
+  sessionStorage.setItem("hkPostGeoAsked", "1");
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      if (!GEO_BOUNDS) GEO_BOUNDS = await (await fetch("/hksar_18_district_boundary.json")).json();
+      const zh = districtZhFromCoords(pos.coords.longitude, pos.coords.latitude);
+      const hit = zh && DISTRICTS.find((x) => x.zh === zh);
+      if (hit && !dirty) { $("fCode").value = hit.code; fillCourts(); }
+    } catch (e) { /* 靜靜：當冇發生過 */ }
+  }, () => {}, { timeout: 8000 });
+}
+
 async function boot() {
   let d, c;
   try {
@@ -181,6 +216,7 @@ async function boot() {
   applyIntent();
   // 深連結帶 intent 入嚟：第 1 頁已預填場地，直接送去第 2 頁（有 intent 就送去第 3 頁）
   goto(intent && pageValid(1) ? 3 : 1);
+  if (!fromMap && !deep && !intent) geoPrefill();   // 冇任何預填先自動問定位
 }
 
 // ---- 事件 ----
